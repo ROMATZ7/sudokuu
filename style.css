@@ -1,0 +1,122 @@
+/* Estética inspirada en motivos árabes */
+:root{
+  --bg: #f8f1e4;
+  --ink: #4a3c31;
+  --gold: #b08a4a;
+  --gold-dark:#8b5e3c;
+  --sand: #fffaf0;
+  --mint: #e9f6ee;
+  --error: #b5413d;
+  --ok: #2e7d32;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: "Amiri", "Scheherazade New", Georgia, serif;
+}
+
+.wrap{
+  width:min(92vw, 640px);
+  text-align:center;
+}
+
+.title{
+  margin:.2rem 0 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--gold-dark);
+  letter-spacing: .06em;
+}
+
+.toolbar{
+  display:flex;
+  gap:.6rem;
+  justify-content:center;
+  margin-bottom:.8rem;
+  flex-wrap:wrap;
+}
+
+.btn{
+  background: #d9c6ab;
+  color: var(--ink);
+  border:2px solid var(--gold-dark);
+  padding:.5rem .9rem;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn:hover{ filter:brightness(0.97); }
+.btn:disabled{ opacity:.5; cursor:default; }
+.btn.ghost{ background:transparent; }
+
+.grid{
+  --g: 9;
+  display:grid;
+  grid-template-columns: repeat(var(--g), 1fr);
+  gap:2px;
+  background: var(--gold-dark);
+  border:4px solid var(--gold-dark);
+}
+
+/* celdas cuadradas */
+.cell{
+  position:relative;
+  background: var(--sand);
+  width:100%;
+  aspect-ratio: 1 / 1;
+  outline:1px solid rgba(0,0,0,.06);
+}
+
+/* marcos gruesos 3x3 */
+.cell[data-c|="3"], .cell[data-c|="6"]{ border-right:4px solid var(--gold-dark); }
+.cell[data-r|="3"], .cell[data-r|="6"]{ border-bottom:4px solid var(--gold-dark); }
+
+.cell input{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  border:none; background:transparent;
+  text-align:center;
+  font-size: clamp(1.1rem, 4.3vw, 1.6rem);
+  font-weight:700;
+  color: var(--ink);
+}
+
+.cell input:focus{
+  outline:3px solid var(--gold);
+  background: #f0e5d8;
+}
+
+/* Diferenciar números */
+.cell input.initial{
+  color:#6e5e4c;
+}
+.cell input.user-entry{
+  color:#0a5c1a; /* verde oscuro */
+}
+
+/* feedback de verificación */
+.cell.error input{
+  background: #ffe9e7;
+  color: var(--error);
+}
+.cell.ok input{
+  background: var(--mint);
+}
+
+/* Mensaje final */
+.message{
+  margin-top:1rem;
+  padding:1rem 1.2rem;
+  border:2px solid var(--gold-dark);
+  background:#fff;
+  border-radius:12px;
+  font-size: clamp(1rem, 3.3vw, 1.3rem);
+  color: var(--gold-dark);
+}
+.hidden{ display:none; }
